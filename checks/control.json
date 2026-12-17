@@ -1,0 +1,113 @@
+{
+  "variant": 19,
+  "subject": "Магазин ремней",
+  "source_rows": {
+    "products": 5,
+    "sizes": 2,
+    "stock": 10,
+    "users": 2,
+    "orders": 1
+  },
+  "expected": {
+    "table_counts": {
+      "product": 5,
+      "size": 2,
+      "stock_item": 10,
+      "customer": 2,
+      "sales_order": 1,
+      "order_line": 1
+    },
+    "stock_total": 19,
+    "historical_order_total": "119.00"
+  },
+  "verified": {
+    "database": "pm11_check_v19",
+    "evidence": "Рисунки 10 и 16",
+    "table_counts": {
+      "product": 5,
+      "size": 2,
+      "stock_item": 10,
+      "customer": 2,
+      "sales_order": 1,
+      "order_line": 1
+    },
+    "stock_total": 19,
+    "historical_order_total": "119.00",
+    "rejection_messages_before": 3,
+    "rejected_source_coordinates_before": 2,
+    "corrections": 2,
+    "unresolved_rejections_after": 0
+  },
+  "price_test": {
+    "name": "Ремень кожаный",
+    "current_before": "119.00",
+    "current_during_test": "136.00",
+    "purchase_price": "119.00",
+    "history_total": "119.00",
+    "current_after_rollback": "119.00"
+  },
+  "constraint_rejections": {
+    "duplicate_pair": 1062,
+    "negative_stock": 4025,
+    "missing_product_fk": 1452
+  },
+  "main_database": {
+    "name": "pm11_v19",
+    "status": "импорт и контрольная сверка подтверждены",
+    "evidence": "Снимок пользователя с SELECT * FROM pm11_v19.v_control",
+    "actual": {
+      "table_counts": {
+        "product": 5,
+        "size": 2,
+        "stock_item": 10,
+        "customer": 2,
+        "sales_order": 1,
+        "order_line": 1
+      },
+      "stock_total": 19,
+      "historical_order_total": "119.00"
+    }
+  },
+  "clean_deployment": {
+    "name": "pm11_restore_v19",
+    "status": "чистое развёртывание и контрольная сверка подтверждены",
+    "evidence": "Рисунок 18, SELECT * FROM pm11_restore_v19.v_control",
+    "actual": {
+      "table_counts": {
+        "product": 5,
+        "size": 2,
+        "stock_item": 10,
+        "customer": 2,
+        "sales_order": 1,
+        "order_line": 1
+      },
+      "stock_total": 19,
+      "historical_order_total": "119.00"
+    }
+  },
+  "order_grouping": "Одна исходная строка даёт один заголовок и одну строку заказа.",
+  "decisions": [
+    {
+      "source_file": "orders.csv",
+      "source_row": 2,
+      "code": "quantity_corrected",
+      "old_value": "0",
+      "new_value": "1"
+    },
+    {
+      "source_file": "stock.csv",
+      "source_row": 2,
+      "code": "name_corrected",
+      "old_value": "Несуществующая модель",
+      "new_value": "Ремень кожаный"
+    }
+  ],
+  "source_sha256": {
+    "context.json": "6451c29169ae9dbcc37c47c685cea47c833aa8ef5303dde2b1412716e35b1c4d",
+    "orders.csv": "23e50e1ccfe0862bbc882a0f1439f84caab160bb570f26823f414a4ec28f03c8",
+    "products.csv": "1a71de9b367ddcfb2213731abeee996391f1636f7e7a6c8fa4e0aaadf38f0b6f",
+    "sizes.csv": "159c60ef865ae1e6d8b7845e13a5f3cb2372a1f2b060826a8f37ec51a8aeea35",
+    "stock.csv": "45480610cfe9de58511833bafb43463b7a9f225fbc0a535114090f420a604a8a",
+    "users.csv": "2ad72abd317c0ed70f69ddfdeec4107a1a8cc9370e3df61eba680169ec10debc"
+  }
+}

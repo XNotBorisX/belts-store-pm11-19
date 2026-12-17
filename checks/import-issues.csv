@@ -1,0 +1,3 @@
+"source_file","source_row","issue_code","reason","disposition","old_value","new_value"
+"orders.csv","2","quantity_corrected","Восстановлено количество из исходного CSV","исправлено","0","1"
+"stock.csv","2","name_corrected","Восстановлено название из исходного CSV","исправлено","Несуществующая модель","Ремень кожаный"
